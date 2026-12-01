@@ -5,7 +5,7 @@
 document.addEventListener('DOMContentLoaded', async () => {
   // Reportes es solo para administrador: un cajero que escriba la dirección
   // a mano vuelve a Inicio.
-  const sesion = Auth.requerirAdmin('../index.html', 'inicio.html');
+  const sesion = Auth.requerirAdmin('../index.html', 'venta.html');
   if (!sesion) return;
 
   document.getElementById('nombre-usuario-activo').textContent = sesion.nombre;

@@ -44,7 +44,7 @@
     franja.setAttribute('role', 'status');
     franja.style.cssText =
       'display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:6px 12px;' +
-      'font-size:12px;border-radius:8px;background:rgba(0,0,0,.05);color:inherit;opacity:.85;';
+      'font-size:12px;border-radius:8px;background:rgba(128,128,128,.08);color:inherit;opacity:.85;';
 
     const mensaje = document.createElement('span');
     mensaje.style.flex = '1';
@@ -55,7 +55,7 @@
       const enlace = document.createElement('a');
       enlace.href = 'respaldo.html';
       enlace.textContent = 'Hacer respaldo';
-      enlace.style.cssText = 'font-weight:700;text-decoration:underline;color:inherit;white-space:nowrap;';
+      enlace.style.cssText = 'font-weight:700;text-decoration:underline;color:inherit;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;';
       franja.appendChild(enlace);
     }
 
@@ -63,7 +63,7 @@
     cerrar.type = 'button';
     cerrar.setAttribute('aria-label', 'Cerrar aviso');
     cerrar.textContent = '✕';
-    cerrar.style.cssText = 'background:none;border:0;cursor:pointer;color:inherit;font-size:13px;padding:2px 6px;';
+    cerrar.style.cssText = 'background:none;border:0;cursor:pointer;color:inherit;font-size:13px;min-width:44px;min-height:44px;';
     cerrar.addEventListener('click', () => {
       franja.remove();
       try {

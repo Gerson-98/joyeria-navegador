@@ -1,0 +1,531 @@
+/* ==========================================================================
+   lujo.css — Tema de joyería: fondo ónix, detalles en oro, pestañas
+   superiores, vitrina de tarjetas grandes y ficha de pieza.
+   Se carga DESPUÉS de styles.css y solo aplica con <body class="lujo">.
+   Pensado para tablet (1280×800 horizontal y 800×1280 vertical).
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url(../fonts/cormorant.woff2) format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url(../fonts/cormorant-italica.woff2) format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jost';
+  src: url(../fonts/jost.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body.lujo {
+  --onix: #0e0d0b;
+  --onix-2: #16140f;
+  --onix-3: #1f1c16;
+  --onix-4: #2a261e;
+  --oro: #d4b06a;
+  --oro-claro: #ecd49b;
+  --oro-oscuro: #a98544;
+  --marfil: #f1e8d6;
+  --marfil-suave: #b9ad95;
+
+  --color-primario: var(--oro);
+  --color-primario-oscuro: var(--oro-oscuro);
+  --color-primario-fondo: var(--onix-4);
+  --color-acento: var(--oro);
+  --color-acento-oscuro: var(--oro);
+  --color-fondo: var(--onix);
+  --color-superficie: var(--onix-2);
+  --color-texto: var(--marfil);
+  --color-texto-suave: var(--marfil-suave);
+  --color-borde: #3a3428;
+  --color-error: #f08a7e;
+  --color-error-fondo: #3a1d19;
+  --oro-linea: rgba(212, 176, 106, 0.45);
+  --sombra: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px rgba(0, 0, 0, 0.45);
+  --fuente-titulo: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --radio: 10px;
+
+  font-family: 'Jost', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(212, 176, 106, 0.08), transparent 60%),
+    var(--onix);
+  background-attachment: fixed;
+  color: var(--marfil);
+  overflow-x: hidden;
+}
+
+body.lujo ::selection { background: var(--oro); color: var(--onix); }
+
+/* ---------- Portada (index) ---------- */
+.lujo-portada {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+}
+.lujo-portada__logo { width: 104px; height: 104px; border-radius: 50%; border: 1px solid var(--oro-linea); margin-bottom: 18px; }
+.lujo-portada__sobre { margin: 0; font-size: 12px; letter-spacing: 0.42em; text-transform: uppercase; color: var(--oro); }
+.lujo-portada__titulo { margin: 0; font-family: var(--fuente-titulo); font-weight: 500; font-size: 56px; color: var(--marfil); }
+.lujo-portada__estado { color: var(--marfil-suave); font-size: 14px; }
+
+/* ---------- Encabezado con pestañas superiores ---------- */
+.lujo-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, #14120e, #0f0e0b);
+  border-bottom: 1px solid var(--oro-linea);
+  padding-top: env(safe-area-inset-top);
+}
+.lujo-header__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 24px 4px;
+}
+.lujo-marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; min-height: 48px; }
+.lujo-marca__logo { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 1px var(--oro-linea); }
+.lujo-marca__texto { display: flex; flex-direction: column; line-height: 1.1; }
+.lujo-marca__nombre { font-family: var(--fuente-titulo); font-size: 26px; font-weight: 600; color: var(--marfil); letter-spacing: 0.02em; }
+.lujo-marca__lema { font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--oro); }
+
+.lujo-perfil {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 4px 16px 4px 4px;
+  background: var(--onix-3);
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  color: var(--marfil);
+  cursor: pointer;
+  font: inherit;
+}
+.lujo-perfil:hover, .lujo-perfil:focus-visible { border-color: var(--oro); }
+.lujo-perfil__avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(145deg, var(--oro-claro), var(--oro-oscuro));
+  color: var(--onix); font-weight: 600; font-size: 14px; letter-spacing: 0.04em;
+}
+.lujo-perfil__texto { display: flex; flex-direction: column; text-align: left; line-height: 1.2; }
+.lujo-perfil__nombre { font-size: 14px; font-weight: 500; }
+.lujo-perfil__accion { font-size: 11px; color: var(--oro); letter-spacing: 0.08em; }
+
+.lujo-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.lujo-tabs::-webkit-scrollbar { display: none; }
+body.lujo .lujo-tabs a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 16px;
+  color: var(--marfil-suave);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
+  background: transparent;
+}
+body.lujo .lujo-tabs a:hover { color: var(--marfil); }
+body.lujo .lujo-tabs a.activo { color: var(--oro-claro); border-bottom-color: var(--oro); background: transparent; }
+.lujo-tabs svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+/* ---------- Estructura general ---------- */
+body.lujo .app-main { max-width: 1240px; padding: 24px; }
+body.lujo .app-main__header h2,
+body.lujo h2 { color: var(--marfil); font-family: var(--fuente-titulo); font-weight: 500; }
+body.lujo h3 { color: var(--marfil); font-family: var(--fuente-titulo); font-weight: 600; font-size: 26px; }
+body.lujo a { color: var(--oro-claro); }
+
+/* Superficies que en styles.css eran blancas */
+body.lujo .tarjeta-modal,
+body.lujo .venta-carrito,
+body.lujo .tarjeta-producto,
+body.lujo .tarjeta-resumen,
+body.lujo .caja-tarjeta,
+body.lujo .tabla-reportes-envoltorio,
+body.lujo .aviso-respaldo,
+body.lujo .resumen-respaldo,
+body.lujo .tarjeta-usuario,
+body.lujo .aviso-caja-cerrada,
+body.lujo .chip-tipo-movimiento,
+body.lujo .domicilio-cliente-info,
+body.lujo .caja-resumen-item--total-ventas {
+  background: var(--onix-2);
+  color: var(--marfil);
+  border-color: var(--color-borde);
+}
+body.lujo .fondo-modal { background: rgba(5, 4, 3, 0.72); backdrop-filter: blur(3px); }
+body.lujo .tarjeta-modal { border: 1px solid var(--oro-linea); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7); }
+body.lujo .boton-cerrar-modal-x { color: var(--marfil-suave); min-width: 44px; min-height: 44px; }
+
+/* Campos */
+body.lujo .campo label { color: var(--marfil-suave); }
+body.lujo .campo input,
+body.lujo .campo select,
+body.lujo .campo textarea,
+body.lujo input[type="search"],
+body.lujo input[type="number"],
+body.lujo input[type="text"],
+body.lujo input[type="tel"],
+body.lujo input[type="date"],
+body.lujo select,
+body.lujo textarea,
+body.lujo .buscador-productos {
+  background: var(--onix-3);
+  color: var(--marfil);
+  border: 1px solid var(--color-borde);
+  min-height: 48px;
+  color-scheme: dark;
+}
+body.lujo input::placeholder, body.lujo textarea::placeholder { color: #7d7463; }
+body.lujo .campo input:focus,
+body.lujo .campo select:focus,
+body.lujo .buscador-productos:focus,
+body.lujo textarea:focus {
+  background: var(--onix-3);
+  border-color: var(--oro);
+  box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.2);
+  outline: none;
+}
+
+/* Botones */
+body.lujo .boton { min-height: 48px; font-family: inherit; }
+body.lujo .boton-primario {
+  background: linear-gradient(180deg, var(--oro-claro), var(--oro) 55%, var(--oro-oscuro));
+  color: #17130b;
+  box-shadow: 0 8px 22px rgba(212, 176, 106, 0.18);
+}
+body.lujo .boton-primario:hover { box-shadow: 0 10px 26px rgba(212, 176, 106, 0.3); }
+body.lujo .boton-primario:disabled { opacity: 0.55; }
+body.lujo .boton-secundario { background: transparent; color: var(--oro-claro); border: 1px solid var(--oro-linea); }
+body.lujo .boton-icono { min-width: 44px; min-height: 44px; color: var(--marfil); }
+body.lujo .boton-mas-circular { background: var(--oro); color: var(--onix); min-width: 44px; min-height: 44px; }
+
+/* Chips activos sobre oro: texto oscuro */
+body.lujo .chip-categoria,
+body.lujo .chip-pago,
+body.lujo .chip-entrega,
+body.lujo .chip-billete,
+body.lujo .pestana-periodo,
+body.lujo .chip-tipo-movimiento {
+  background: var(--onix-3);
+  color: var(--marfil);
+  border: 1px solid var(--color-borde);
+  min-height: 44px;
+}
+body.lujo .chip-categoria.activo,
+body.lujo .chip-pago.activo,
+body.lujo .chip-entrega.activo,
+body.lujo .pestana-periodo.activo,
+body.lujo .pestana-periodo.activa,
+body.lujo .chip-tipo-movimiento--activo,
+body.lujo .pin-puntos span.pin-punto--lleno {
+  background: var(--oro);
+  border-color: var(--oro);
+  color: #17130b;
+}
+
+/* Mensajes */
+body.lujo .mensaje-exito, body.lujo .resultado-vuelto--ok, body.lujo .mensaje-error.mensaje-exito.visible { background: #17301f; color: #9fdcb3; }
+body.lujo .insignia-estado--activo { background: #17301f; color: #9fdcb3; }
+body.lujo .insignia-rol--duena, body.lujo .insignia-rol--empleado { background: var(--onix-4); color: var(--oro-claro); }
+body.lujo .boton-reimprimir-recibo { background: var(--onix-4); color: var(--oro-claro); }
+body.lujo .resumen-hoy-inicio__valor--ok { color: #8fd3a8; }
+body.lujo .tabla-reportes th { color: var(--marfil-suave); }
+body.lujo .tabla-reportes td, body.lujo .tabla-reportes th { border-color: var(--color-borde); }
+body.lujo .aviso-respaldo__boton { background: transparent; color: var(--oro-claro); }
+
+/* El recibo se mantiene blanco: es lo que se imprime o se comparte. */
+body.lujo .recibo-contenido h1, body.lujo .recibo-contenido h2, body.lujo .recibo-contenido h3, body.lujo .recibo-contenido h4 { color: #1a1c26; }
+body.lujo .recibo-contenido {
+  --color-texto: #1a1c26;
+  --color-texto-suave: #5d606c;
+  --color-borde: #ddd5c3;
+  --color-primario: #1a1c26;
+  --color-acento: #8f7240;
+  --color-acento-oscuro: #8f7240;
+  background: #fffdf8;
+  color: #1a1c26;
+  padding: 18px;
+  border-radius: 6px;
+}
+
+/* ---------- Vitrina (pantalla de venta) ---------- */
+body.lujo .app-main--venta { max-width: 1280px; padding: 20px 24px 32px; }
+body.lujo .venta-layout { gap: 24px; }
+
+.vitrina-encabezado {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.vitrina-encabezado__sobre { margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--oro); }
+.vitrina-encabezado__titulo { margin: 2px 0 0; font-family: var(--fuente-titulo); font-weight: 500; font-size: 34px; line-height: 1.05; }
+.vitrina-encabezado__titulo em { color: var(--oro-claro); font-style: italic; }
+.vitrina-encabezado__conteo { color: var(--marfil-suave); font-size: 13px; letter-spacing: 0.06em; white-space: nowrap; }
+
+body.lujo input.buscador-productos { width: 100%; margin-bottom: 12px; padding-left: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4b06a' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 14px center; background-size: 20px; }
+
+body.lujo .venta-categorias { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; margin-bottom: 16px; }
+body.lujo .venta-categorias::-webkit-scrollbar { display: none; }
+body.lujo .chip-categoria { flex-shrink: 0; padding: 10px 18px; border-radius: 999px; }
+
+body.lujo .venta-grilla {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+}
+
+.pieza {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--onix-3), var(--onix-2));
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pieza:hover, .pieza:focus-visible { border-color: var(--oro-linea); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); outline: none; }
+.pieza:active { transform: scale(0.985); }
+.pieza__foto { position: relative; aspect-ratio: 1 / 1; background: #000; overflow: hidden; }
+.pieza__foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.pieza:hover .pieza__foto img { transform: scale(1.04); }
+.pieza__foto--vacia { display: grid; place-items: center; color: var(--oro); font-family: var(--fuente-titulo); font-size: 40px; }
+.pieza__quilates {
+  position: absolute; top: 10px; left: 10px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(14, 13, 11, 0.78); border: 1px solid var(--oro-linea);
+  color: var(--oro-claro); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.pieza__cuerpo { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; flex: 1; }
+.pieza__categoria { font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--oro); }
+.pieza__nombre { font-family: var(--fuente-titulo); font-size: 22px; font-weight: 600; line-height: 1.1; color: var(--marfil); }
+.pieza__material { font-size: 13px; color: var(--marfil-suave); }
+.pieza__pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; }
+.pieza__precio { font-size: 18px; font-weight: 500; color: var(--oro-claro); letter-spacing: 0.02em; }
+.pieza__agregar {
+  min-width: 48px; min-height: 48px; border-radius: 50%;
+  border: 1px solid var(--oro-linea); background: transparent; color: var(--oro-claro);
+  font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+}
+.pieza__agregar:active, .pieza__agregar.agregado { background: var(--oro); color: var(--onix); }
+.pieza__en-ticket {
+  position: absolute; top: 10px; right: 10px;
+  min-width: 28px; height: 28px; padding: 0 8px; border-radius: 999px;
+  background: var(--oro); color: var(--onix); font-weight: 600; font-size: 13px;
+  display: grid; place-items: center;
+}
+.pieza__apartada {
+  position: absolute; top: 44px; left: 10px;
+  padding: 4px 10px; border-radius: 999px; background: rgba(14, 13, 11, 0.82);
+  color: var(--marfil); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* Ticket */
+body.lujo .venta-carrito {
+  width: 340px;
+  top: 128px;
+  max-height: calc(100vh - 144px);
+  overflow-y: auto;
+  border: 1px solid var(--oro-linea);
+  background: linear-gradient(180deg, #19160f, var(--onix-2));
+}
+body.lujo .venta-carrito__titulo { font-family: var(--fuente-titulo); color: var(--marfil); border-bottom-color: var(--oro-linea); }
+body.lujo .carrito-linea { border-color: var(--color-borde); }
+body.lujo .carrito-linea__nombre { font-family: var(--fuente-titulo); font-size: 18px; font-weight: 600; }
+body.lujo .carrito-linea__subtotal { color: var(--oro-claro); }
+body.lujo .boton-stepper { min-width: 44px; min-height: 44px; background: var(--onix-4); color: var(--marfil); border: 1px solid var(--color-borde); }
+body.lujo .carrito-total { border-top: 1px solid var(--oro-linea); font-family: var(--fuente-titulo); font-size: 22px; }
+body.lujo #carrito-total-monto { color: var(--oro-claro); font-size: 30px; }
+body.lujo .metodo-pago { gap: 8px; }
+body.lujo .chip-pago { flex: 1; }
+body.lujo .chip-billete { min-height: 44px; }
+
+/* Aviso de caja cerrada: franja sobre la vitrina, sin bloquearla */
+.aviso-caja-franja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--oro-linea);
+  border-radius: 10px;
+  background: rgba(212, 176, 106, 0.08);
+  color: var(--marfil);
+}
+.aviso-caja-franja p { margin: 0; font-size: 14px; }
+.aviso-caja-franja .boton { width: auto; padding: 0 18px; }
+
+/* ---------- Ficha de la pieza ---------- */
+.ficha-fondo { padding: 24px; }
+.ficha {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  width: min(1060px, 100%);
+  max-height: calc(100dvh - 48px);
+  background: var(--onix-2);
+  border: 1px solid var(--oro-linea);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.75);
+}
+.ficha__foto { background: #000; min-height: 0; }
+.ficha__foto img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 1 / 1; }
+.ficha__info { padding: 32px 32px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.ficha__sobre { margin: 0; font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--oro); }
+.ficha__nombre { margin: 0; font-family: var(--fuente-titulo); font-size: 38px; font-weight: 500; line-height: 1.05; color: var(--marfil); }
+.ficha__descripcion { margin: 0; color: var(--marfil-suave); line-height: 1.55; font-size: 15px; }
+.ficha__datos { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-borde); border: 1px solid var(--color-borde); border-radius: 10px; overflow: hidden; margin: 4px 0; }
+.ficha__dato { background: var(--onix-3); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.ficha__dato dt { font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--marfil-suave); }
+.ficha__dato dd { margin: 0; font-size: 15px; color: var(--marfil); }
+.ficha__dato--ancho { grid-column: 1 / -1; }
+.ficha__precio { font-family: var(--fuente-titulo); font-size: 40px; font-weight: 600; color: var(--oro-claro); line-height: 1; }
+.ficha__precio small { display: block; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--marfil-suave); font-weight: 400; margin-top: 6px; }
+.ficha__acciones { display: flex; gap: 12px; margin-top: auto; padding-top: 8px; }
+.ficha__acciones .boton { flex: 1; margin: 0; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.ficha .boton-cerrar-modal-x {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(14, 13, 11, 0.7); border: 1px solid var(--oro-linea); color: var(--marfil);
+}
+
+/* ---------- Perfiles ---------- */
+.perfil-tarjeta { max-width: 440px; }
+.perfil-sobre { margin: 0; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--oro); }
+.perfil-tarjeta h3 { margin: 4px 0 14px; }
+.perfil-lista { display: flex; flex-direction: column; gap: 10px; }
+.perfil-opcion {
+  display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 14px;
+  background: var(--onix-3); border: 1px solid var(--color-borde); border-radius: 12px;
+  color: var(--marfil); text-align: left; cursor: pointer; font: inherit;
+}
+.perfil-opcion.activo { border-color: var(--oro); }
+.perfil-opcion__avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--onix-4); color: var(--oro-claro); border: 1px solid var(--oro-linea); font-weight: 600; }
+.perfil-opcion__texto { display: flex; flex-direction: column; flex: 1; gap: 2px; }
+.perfil-opcion__texto small { color: var(--marfil-suave); font-size: 12px; }
+.perfil-opcion__marca { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro); }
+.perfil-nota { color: var(--marfil-suave); font-size: 13px; margin: 14px 0 0; line-height: 1.5; }
+
+/* ---------- Inventario ---------- */
+body.lujo .tarjeta-producto { border: 1px solid var(--color-borde); }
+body.lujo .tarjeta-producto__miniatura { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; }
+body.lujo .tarjeta-producto__nombre { font-family: var(--fuente-titulo); font-size: 20px; font-weight: 600; color: var(--marfil); }
+body.lujo .tarjeta-producto__categoria { background: var(--onix-4); color: var(--oro-claro); }
+body.lujo .tarjeta-producto__precio { color: var(--oro-claro); }
+.tarjeta-producto__ficha { display: block; font-size: 12.5px; color: var(--marfil-suave); margin-top: 2px; }
+.fila-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+body.lujo .tarjeta-modal.tarjeta-modal--ancha { max-width: 640px; }
+
+/* ---------- Apartados ---------- */
+.apartados-resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+.apartados-resumen__item { background: var(--onix-2); border: 1px solid var(--color-borde); border-radius: 12px; padding: 16px 18px; }
+.apartados-resumen__etiqueta { display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--marfil-suave); }
+.apartados-resumen__valor { display: block; font-family: var(--fuente-titulo); font-size: 30px; font-weight: 600; color: var(--oro-claro); margin-top: 4px; }
+.apartados-filtros { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.apartados-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.apartado {
+  display: grid; grid-template-columns: 96px 1fr; gap: 14px;
+  background: var(--onix-2); border: 1px solid var(--color-borde); border-radius: 12px; padding: 14px;
+  cursor: pointer; text-align: left; color: var(--marfil); font: inherit;
+}
+.apartado:hover { border-color: var(--oro-linea); }
+.apartado__foto { width: 96px; height: 96px; border-radius: 8px; object-fit: cover; background: #000; }
+.apartado__info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.apartado__numero { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oro); }
+.apartado__pieza { font-family: var(--fuente-titulo); font-size: 20px; font-weight: 600; line-height: 1.1; }
+.apartado__cliente { font-size: 13px; color: var(--marfil-suave); }
+.apartado__barra { height: 6px; border-radius: 999px; background: var(--onix-4); overflow: hidden; margin-top: 6px; }
+.apartado__barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--oro-oscuro), var(--oro-claro)); }
+.apartado__montos { display: flex; justify-content: space-between; font-size: 13px; color: var(--marfil-suave); }
+.apartado__montos strong { color: var(--oro-claro); font-weight: 500; }
+.apartado--entregado { opacity: 0.6; }
+.etiqueta-estado { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--onix-4); color: var(--oro-claro); }
+.etiqueta-estado--entregado { background: #17301f; color: #9fdcb3; }
+.etiqueta-estado--cancelado { background: #3a1d19; color: #f0a59b; }
+.abonos-lista { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.abonos-lista li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; background: var(--onix-3); border-radius: 8px; font-size: 14px; }
+.abonos-lista li span:last-child { color: var(--oro-claro); }
+.apartado-detalle__cabecera { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; margin-bottom: 12px; }
+.apartado-detalle__cabecera img { width: 120px; height: 120px; border-radius: 10px; object-fit: cover; }
+.saldo-grande { font-family: var(--fuente-titulo); font-size: 34px; font-weight: 600; color: var(--oro-claro); }
+.selector-pieza { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; max-height: 300px; overflow-y: auto; padding: 2px; }
+.selector-pieza button { display: flex; flex-direction: column; gap: 4px; padding: 6px; background: var(--onix-3); border: 1px solid var(--color-borde); border-radius: 10px; color: var(--marfil); cursor: pointer; text-align: left; font: inherit; font-size: 12.5px; }
+.selector-pieza button.activo { border-color: var(--oro); box-shadow: 0 0 0 1px var(--oro); }
+.selector-pieza img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; }
+
+/* Pie con créditos */
+.lujo-pie { text-align: center; padding: 8px 16px 24px; font-size: 12px; color: #7d7463; }
+.lujo-pie a { color: var(--marfil-suave); display: inline-block; padding: 13px 4px; }
+
+/* ---------- Tablet vertical (800 px) y menores ---------- */
+@media (max-width: 1100px) {
+  body.lujo .lujo-tabs a { padding: 0 12px; letter-spacing: 0.1em; font-size: 12.5px; }
+}
+@media (max-width: 900px) {
+  .lujo-header__fila { padding: 10px 16px 2px; }
+  .lujo-tabs { padding: 0 8px; gap: 0; }
+  body.lujo .lujo-tabs a { padding: 0 11px; letter-spacing: 0.08em; font-size: 12px; }
+  body.lujo .lujo-tabs a svg { display: none; }
+  body.lujo .app-main, body.lujo .app-main--venta { padding: 16px; }
+  body.lujo .venta-carrito { width: 300px; }
+  body.lujo .venta-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .pieza__nombre { font-size: 20px; }
+  .ficha { grid-template-columns: 1fr; overflow-y: auto; }
+  .ficha__foto img { aspect-ratio: 4 / 3; }
+  .ficha__info { overflow: visible; padding: 24px; }
+  .apartados-lista { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  body.lujo .venta-layout { flex-direction: column; }
+  body.lujo .venta-carrito { width: 100%; position: static; max-height: none; }
+  .lujo-marca__lema { display: none; }
+  .apartados-resumen { grid-template-columns: 1fr; }
+  .fila-campos { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .lujo-perfil__texto { display: none; }
+  .lujo-perfil { padding: 4px; }
+  body.lujo .lujo-tabs a span { display: none; }
+  body.lujo .venta-grilla { grid-template-columns: 1fr 1fr; gap: 10px; }
+}

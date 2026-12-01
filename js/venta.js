@@ -14,7 +14,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   const avisoCajaCerradaEl = document.getElementById('aviso-caja-cerrada');
-  const ventaLayoutEl = document.getElementById('venta-layout');
+
+  // Si los datos de demostración cambiaron de versión, se cargan antes de leer la caja.
+  await CatalogoInicial.asegurar();
 
   // ---------- Candado de caja: no se puede vender sin una caja abierta ----------
   // Nota: 'cerrada' es booleano y los índices de IndexedDB no aceptan
@@ -25,10 +27,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     ? cajasAbiertas.sort((a, b) => b.fechaApertura - a.fechaApertura)[0]
     : null;
 
+  // Sin caja abierta la vitrina se puede mostrar igual; solo se bloquea el cobro.
   if (!cajaActiva) {
     avisoCajaCerradaEl.classList.remove('oculto');
-    ventaLayoutEl.classList.add('oculto');
-    return;
   }
 
   const buscadorVentaEl = document.getElementById('buscador-venta');
@@ -57,6 +58,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   let ultimaVentaParaRecibo = null;
 
   let productos = [];
+  let idsApartados = new Set();
   let categoriaActiva = 'Todos';
   let carrito = []; // { lineaId, productoId, nombre, precio, cantidad, extra, nota }
   let siguienteLineaId = 1;
@@ -303,7 +305,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   async function cargarProductos() {
     const todos = await DB.obtenerTodos(DB.STORES.PRODUCTOS);
     productos = todos.filter((p) => p.activo !== false);
-    productos.sort((a, b) => a.nombre.localeCompare(b.nombre));
+    productos.sort((a, b) => (a.codigo || a.nombre).localeCompare(b.codigo || b.nombre));
+    try {
+      const apartados = await DB.obtenerTodos(DB.STORES.APARTADOS);
+      idsApartados = new Set(apartados.filter((a) => a.estado === 'activo').map((a) => a.productoId));
+    } catch (err) {
+      idsApartados = new Set();
+    }
     renderizarCategorias();
     renderizarGrilla();
   }
@@ -340,7 +348,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const busqueda = normalizarTexto(buscadorVentaEl.value.trim());
     const visibles = busqueda
-      ? porCategoria.filter((p) => normalizarTexto(p.nombre).includes(busqueda))
+      ? porCategoria.filter((p) => normalizarTexto(
+        [p.nombre, p.codigo, p.material, p.piedra, p.quilates, p.categoria].filter(Boolean).join(' ')
+      ).includes(busqueda))
       : porCategoria;
 
     // Se revocan las URLs de fotos del render anterior para no acumular memoria.
@@ -348,6 +358,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     urlsFotosGrilla = [];
 
     grillaEl.innerHTML = '';
+    const conteoEl = document.getElementById('vitrina-conteo');
+    if (conteoEl) conteoEl.textContent = `${visibles.length} ${visibles.length === 1 ? 'pieza' : 'piezas'}`;
 
     if (visibles.length === 0) {
       estadoVacioProductosEl.classList.remove('oculto');
@@ -356,26 +368,99 @@ document.addEventListener('DOMContentLoaded', async () => {
     estadoVacioProductosEl.classList.add('oculto');
 
     visibles.forEach((producto) => {
-      const tarjeta = document.createElement('button');
-      tarjeta.type = 'button';
-      tarjeta.className = 'tarjeta-venta-producto';
+      const tarjeta = document.createElement('article');
+      tarjeta.className = 'pieza';
+      tarjeta.tabIndex = 0;
+      tarjeta.setAttribute('role', 'button');
+      tarjeta.setAttribute('aria-label', `${producto.nombre}, ${formatearMoneda(producto.precio)}. Ver ficha`);
 
-      let fotoHtml = '';
+      let fotoHtml = '<div class="pieza__foto pieza__foto--vacia">◇</div>';
       if (producto.imagenBlob) {
         const url = URL.createObjectURL(producto.imagenBlob);
         urlsFotosGrilla.push(url);
-        fotoHtml = `<img src="${url}" class="tarjeta-venta-producto__foto" alt="" />`;
+        fotoHtml = `<div class="pieza__foto"><img src="${url}" alt="" loading="lazy" /></div>`;
       }
+      const enTicket = carrito.filter((l) => l.productoId === producto.id).reduce((a, l) => a + l.cantidad, 0);
+      const apartado = idsApartados.has(producto.id);
 
       tarjeta.innerHTML = `
         ${fotoHtml}
-        <span class="tarjeta-venta-producto__nombre">${escaparHtml(producto.nombre)}</span>
-        <span class="tarjeta-venta-producto__precio">${formatearMoneda(producto.precio)}${producto.tipoVenta === 'peso' ? ' / lb' : ''}</span>
+        ${producto.quilates ? `<span class="pieza__quilates">${escaparHtml(producto.quilates)}</span>` : ''}
+        ${enTicket ? `<span class="pieza__en-ticket" title="En el ticket">${enTicket}</span>` : ''}
+        ${apartado ? '<span class="pieza__apartada">Apartada</span>' : ''}
+        <div class="pieza__cuerpo">
+          <span class="pieza__categoria">${escaparHtml(producto.categoria || 'Pieza')}</span>
+          <span class="pieza__nombre">${escaparHtml(producto.nombre)}</span>
+          ${producto.material ? `<span class="pieza__material">${escaparHtml(producto.material)}</span>` : ''}
+          <div class="pieza__pie">
+            <span class="pieza__precio">${formatearMoneda(producto.precio)}</span>
+            <button type="button" class="pieza__agregar" aria-label="Agregar ${escaparHtml(producto.nombre)} al ticket">+</button>
+          </div>
+        </div>
       `;
-      tarjeta.addEventListener('click', () => agregarAlCarrito(producto));
+      tarjeta.addEventListener('click', () => abrirFicha(producto));
+      tarjeta.addEventListener('keydown', (e) => {
+        if (e.target !== tarjeta) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirFicha(producto); }
+      });
+      tarjeta.querySelector('.pieza__agregar').addEventListener('click', (e) => {
+        e.stopPropagation();
+        agregarAlCarrito(producto);
+      });
       grillaEl.appendChild(tarjeta);
     });
   }
+
+  // ---------- Ficha de la pieza ----------
+  const fondoFichaEl = document.getElementById('fondo-ficha');
+  const fichaFotoEl = document.getElementById('ficha-foto');
+  let fichaProducto = null;
+  let urlFotoFicha = null;
+
+  function abrirFicha(producto) {
+    fichaProducto = producto;
+    if (urlFotoFicha) URL.revokeObjectURL(urlFotoFicha);
+    urlFotoFicha = producto.imagenBlob ? URL.createObjectURL(producto.imagenBlob) : null;
+    fichaFotoEl.src = urlFotoFicha || '../icons/logo.svg';
+    fichaFotoEl.alt = producto.nombre;
+    document.getElementById('ficha-sobre').textContent =
+      [producto.categoria, producto.codigo].filter(Boolean).join(' · ');
+    document.getElementById('ficha-nombre').textContent = producto.nombre;
+    document.getElementById('ficha-descripcion').textContent = producto.descripcion || '';
+    const datos = [
+      ['Material', producto.material],
+      ['Quilataje / ley', producto.quilates],
+      ['Peso', producto.pesoGramos ? `${Number(producto.pesoGramos).toLocaleString('es-GT')} g` : ''],
+      ['Código', producto.codigo],
+      ['Piedra', producto.piedra, true],
+    ].filter((d) => d[1]);
+    document.getElementById('ficha-datos').innerHTML = datos.length
+      ? datos.map(([k, v, ancho]) => `<div class="ficha__dato${ancho ? ' ficha__dato--ancho' : ''}"><dt>${k}</dt><dd>${escaparHtml(v)}</dd></div>`).join('')
+      : '<div class="ficha__dato ficha__dato--ancho"><dt>Ficha</dt><dd>Agrega material, quilates, peso y piedra desde Inventario.</dd></div>';
+    const enTicket = carrito.filter((l) => l.productoId === producto.id).reduce((a, l) => a + l.cantidad, 0);
+    const nota = idsApartados.has(producto.id)
+      ? 'Esta pieza tiene un apartado activo'
+      : enTicket ? `Ya hay ${enTicket} en el ticket` : 'Precio de vitrina';
+    document.getElementById('ficha-precio').innerHTML = `${formatearMoneda(producto.precio)}<small>${nota}</small>`;
+    document.getElementById('ficha-apartar').href = `apartados.html?pieza=${producto.id}`;
+    document.getElementById('ficha-apartar').textContent = idsApartados.has(producto.id) ? 'Ver apartado' : 'Apartar';
+    fondoFichaEl.classList.remove('oculto');
+  }
+
+  function cerrarFicha() {
+    fondoFichaEl.classList.add('oculto');
+    fichaProducto = null;
+  }
+
+  document.getElementById('ficha-agregar').addEventListener('click', () => {
+    if (fichaProducto) agregarAlCarrito(fichaProducto);
+    cerrarFicha();
+  });
+  document.getElementById('boton-cerrar-ficha').addEventListener('click', cerrarFicha);
+  fondoFichaEl.addEventListener('click', (e) => { if (e.target === fondoFichaEl) cerrarFicha(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !fondoFichaEl.classList.contains('oculto')) cerrarFicha();
+  });
 
   // ---------- Carrito ----------
 
@@ -678,6 +763,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     carritoTotalMontoEl.textContent = formatearMoneda(calcularTotal());
+    if (productos.length) renderizarGrilla();
     if (metodoPago === 'efectivo') actualizarVuelto();
     ocultarError();
   }
@@ -850,6 +936,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   botonConfirmarEl.addEventListener('click', async () => {
     if (carrito.length === 0) {
       mostrarError('Agrega al menos un producto al carrito.');
+      return;
+    }
+    if (!cajaActiva) {
+      mostrarError('La caja está cerrada. Ábrela en la pestaña Caja para poder cobrar.');
       return;
     }
     if (!metodoPago) {
@@ -1317,7 +1407,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  await CatalogoInicial.asegurar();
   await cargarProductos();
   await cargarClientes();
   await cargarBancos();

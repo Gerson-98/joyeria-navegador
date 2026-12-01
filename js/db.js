@@ -4,7 +4,7 @@
  */
 
 const DB_NAME = 'JoyeriaDB';
-const DB_VERSION = 6;
+const DB_VERSION = 7;
 
 const STORES = {
   USUARIOS: 'usuarios',
@@ -16,6 +16,7 @@ const STORES = {
   CLIENTES: 'clientes',
   BANCOS: 'bancos',
   AJUSTES: 'ajustes',
+  APARTADOS: 'apartados',
 };
 
 let dbPromise = null;
@@ -119,6 +120,18 @@ function abrirDB() {
         // Datos del negocio configurables. Un solo registro (id 1):
         // { id: 1, telefonoNegocio, direccionNegocio }
         db.createObjectStore(STORES.AJUSTES, { keyPath: 'id' });
+      }
+
+      if (!db.objectStoreNames.contains(STORES.APARTADOS)) {
+        // Apartados: una pieza reservada para un cliente que paga en abonos.
+        // { id, numero, productoId, nombreProducto, precio, costo, clienteNombre,
+        //   clienteTelefono, fecha, fechaLimite, abonos: [{ fecha, monto, metodo,
+        //   usuarioId }], estado: 'activo' | 'entregado' | 'cancelado' }
+        const apartados = db.createObjectStore(STORES.APARTADOS, {
+          keyPath: 'id',
+          autoIncrement: true,
+        });
+        apartados.createIndex('estado', 'estado', { unique: false });
       }
     };
 

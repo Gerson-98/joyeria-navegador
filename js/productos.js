@@ -28,6 +28,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   const campoTipoVenta = document.getElementById('producto-tipo-venta');
   const campoCosto = document.getElementById('producto-costo');
   const etiquetaPrecio = document.getElementById('etiqueta-producto-precio');
+  const campoCodigo = document.getElementById('producto-codigo');
+  const campoMaterial = document.getElementById('producto-material');
+  const campoQuilates = document.getElementById('producto-quilates');
+  const campoPesoGramos = document.getElementById('producto-peso-gramos');
+  const campoPiedra = document.getElementById('producto-piedra');
+  const campoDescripcion = document.getElementById('producto-descripcion');
+
+  // Ficha técnica de la pieza (todo opcional).
+  function leerFicha() {
+    const peso = parseFloat(campoPesoGramos.value);
+    return {
+      codigo: campoCodigo.value.trim().toUpperCase(),
+      material: campoMaterial.value.trim(),
+      quilates: campoQuilates.value.trim(),
+      pesoGramos: isNaN(peso) || peso <= 0 ? null : peso,
+      piedra: campoPiedra.value.trim(),
+      descripcion: campoDescripcion.value.trim(),
+    };
+  }
   const etiquetaCosto = document.getElementById('etiqueta-producto-costo');
   const campoCategoria = document.getElementById('producto-categoria');
   const campoCategoriaSelect = document.getElementById('producto-categoria-select');
@@ -64,7 +83,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   function filtrarPorBusqueda(productos, texto) {
     const busqueda = normalizarTexto(texto.trim());
     if (!busqueda) return productos;
-    return productos.filter((p) => normalizarTexto(p.nombre).includes(busqueda));
+    return productos.filter((p) => normalizarTexto(
+      [p.nombre, p.codigo, p.material, p.quilates, p.piedra, p.categoria].filter(Boolean).join(' ')
+    ).includes(busqueda));
   }
 
   // Los productos por peso se cobran por libra; el resto, por unidad.
@@ -201,6 +222,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         producto.tipoVenta = tipoVenta;
         producto.costo = costo;
         producto.categoria = categoria || '';
+        Object.assign(producto, leerFicha());
         delete producto.imagenBlob;
         if (blobFotoSeleccionada) {
           producto.imagenBlob = blobFotoSeleccionada;
@@ -213,6 +235,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           tipoVenta,
           costo,
           categoria: categoria || '',
+          ...leerFicha(),
           activo: true,
           creadoEn: Date.now(),
         };
@@ -244,7 +267,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     seleccionarCategoriaEnSelect(producto ? producto.categoria || '' : '');
 
     if (producto) {
-      tituloModal.textContent = 'Editar producto';
+      tituloModal.textContent = 'Editar pieza';
+      campoCodigo.value = producto.codigo || '';
+      campoMaterial.value = producto.material || '';
+      campoQuilates.value = producto.quilates || '';
+      campoPesoGramos.value = producto.pesoGramos || '';
+      campoPiedra.value = producto.piedra || '';
+      campoDescripcion.value = producto.descripcion || '';
       campoId.value = producto.id;
       campoNombre.value = producto.nombre;
       campoPrecio.value = producto.precio;
@@ -257,7 +286,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         mostrarPreviewModal(producto.imagenBlob);
       }
     } else {
-      tituloModal.textContent = 'Nuevo producto';
+      tituloModal.textContent = 'Nueva pieza';
       campoId.value = '';
       campoTipoVenta.value = 'unidad';
     }
@@ -280,7 +309,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   async function eliminarProducto(id, nombre) {
-    const confirmado = window.confirm(`¿Eliminar "${nombre}" del catálogo?`);
+    const confirmado = window.confirm(`¿Eliminar "${nombre}" del inventario?`);
     if (!confirmado) return;
 
     await DB.eliminar(DB.STORES.PRODUCTOS, id);
@@ -289,7 +318,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   async function cargarProductos() {
     const productos = await DB.obtenerTodos(DB.STORES.PRODUCTOS);
-    productos.sort((a, b) => a.nombre.localeCompare(b.nombre));
+    productos.sort((a, b) => (a.codigo || a.nombre).localeCompare(b.codigo || b.nombre));
     todosLosProductos = productos;
     actualizarDatalistCategorias(todosLosProductos);
     renderizarLista(filtrarPorBusqueda(todosLosProductos, buscadorEl.value));
@@ -397,13 +426,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         urlsListaActivas.push(urlMiniatura);
         htmlMiniatura = `<img class="tarjeta-producto__miniatura" src="${urlMiniatura}" alt="" />`;
       } else {
-        htmlMiniatura = `<span class="tarjeta-producto__miniatura tarjeta-producto__miniatura--vacia">📦</span>`;
+        htmlMiniatura = `<span class="tarjeta-producto__miniatura tarjeta-producto__miniatura--vacia">◇</span>`;
       }
 
       tarjeta.innerHTML = `
         ${htmlMiniatura}
         <div class="tarjeta-producto__info">
           <p class="tarjeta-producto__nombre">${escaparHtml(producto.nombre)}</p>
+          ${fichaCorta(producto) ? `<span class="tarjeta-producto__ficha">${escaparHtml(fichaCorta(producto))}</span>` : ''}
           ${producto.categoria ? `<span class="tarjeta-producto__categoria">${escaparHtml(producto.categoria)}</span>` : ''}
           <span class="tarjeta-producto__precio">${formatearPrecio(producto.precio)}${producto.tipoVenta === 'peso' ? ' / lb' : ''}</span>
         </div>
@@ -420,6 +450,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       listaEl.appendChild(tarjeta);
     });
+  }
+
+  function fichaCorta(p) {
+    return [p.codigo, [p.material, p.quilates].filter(Boolean).join(' '), p.pesoGramos ? `${p.pesoGramos} g` : '', p.piedra]
+      .filter(Boolean).join(' · ');
   }
 
   function escaparHtml(texto) {

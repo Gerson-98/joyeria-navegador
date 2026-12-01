@@ -6,43 +6,44 @@
   <title>Productos - Joyería</title>
 
   <link rel="manifest" href="../manifest.json" />
-  <meta name="theme-color" content="#2b3350" />
+  <meta name="theme-color" content="#0e0d0b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Joyería" />
   <link rel="apple-touch-icon" href="../icons/icon-192.png" />
 
   <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/lujo.css" />
 </head>
-<body>
+<body class="lujo" data-pagina="productos">
   <div class="app-shell">
-    <header class="app-header">
-      <div class="app-header__izquierda">
-        <img src="../icons/logo.svg" alt="Joyería" class="logo-imagen--header" />
-        <h1 class="app-header__titulo">Joyería</h1>
+    <header class="lujo-header">
+      <div class="lujo-header__fila">
+        <a href="venta.html" class="lujo-marca" aria-label="Ir a la vitrina">
+          <img src="../icons/logo.svg" alt="" class="lujo-marca__logo" />
+          <span class="lujo-marca__texto"><span class="lujo-marca__nombre">Joyería</span><span class="lujo-marca__lema">Ventas · Caja · Apartados</span></span>
+        </a>
+        <button type="button" class="lujo-perfil" id="boton-salir" aria-label="Cambiar perfil">
+          <span class="lujo-perfil__avatar" id="perfil-iniciales"></span>
+          <span class="lujo-perfil__texto"><span class="lujo-perfil__nombre" id="nombre-usuario-activo"></span><span class="lujo-perfil__accion">Cambiar perfil</span></span>
+        </button>
       </div>
-
-      <nav class="app-nav">
-        <a href="inicio.html">Inicio</a>
-        <a href="venta.html">Vender</a>
-        <a href="caja.html">Caja</a>
-        <a href="productos.html" class="activo">Productos</a>
-        <a href="reportes.html" id="nav-reportes">Reportes</a>
-        <a href="respaldo.html" id="nav-respaldo">Respaldo</a>
-        <a href="usuarios.html" id="nav-usuarios">Usuarios</a>
+      <nav class="app-nav lujo-tabs" aria-label="Secciones">
+        <a href="venta.html" data-tab="venta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 5-9 11L3 9l4-5z"/><path d="M3 9h18"/></svg><span>Vitrina</span></a>
+        <a href="apartados.html" data-tab="apartados"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="1.5"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="M12 12v3"/></svg><span>Apartados</span></a>
+        <a href="caja.html" data-tab="caja"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="2.4"/></svg><span>Caja</span></a>
+        <a href="productos.html" data-tab="productos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Inventario</span></a>
+        <a href="reportes.html" data-tab="reportes" id="nav-reportes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V4M17 20v-6M3 20h18"/></svg><span>Reportes</span></a>
+        <a href="respaldo.html" data-tab="respaldo" id="nav-respaldo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A5.6 5.6 0 0 1 17 8.6 4.1 4.1 0 0 1 17.4 18H7z"/><path d="M12 17v-5M10 14l2-2 2 2"/></svg><span>Respaldo</span></a>
+        <a href="usuarios.html" data-tab="usuarios" id="nav-usuarios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M17 14c2.5 0 4.5 2 4.5 4.5"/></svg><span>Usuarios</span></a>
       </nav>
-
-      <div class="app-header__derecha">
-        <span class="app-header__usuario" id="nombre-usuario-activo"></span>
-        <button class="boton-salir" id="boton-salir">Salir</button>
-      </div>
     </header>
 
     <main class="app-main">
       <div class="app-main__header">
-        <h2>Catálogo de productos</h2>
+        <h2>Inventario de piezas</h2>
         <button class="boton boton-primario boton-ancho-auto" id="boton-nuevo-producto">
-          + Nuevo producto
+          + Nueva pieza
         </button>
       </div>
 
@@ -50,32 +51,39 @@
         type="search"
         id="buscador-productos"
         class="buscador-productos"
-        placeholder="Buscar producto por nombre..."
+        placeholder="Buscar por nombre, código, material o piedra…"
       />
 
       <div id="lista-productos" class="lista-tarjetas"></div>
 
       <div id="estado-vacio" class="estado-vacio oculto">
-        <span class="icono">📦</span>
-        <p id="estado-vacio-texto">Todavía no has agregado productos.<br />Toca "Nuevo producto" para empezar.</p>
+        <span class="icono">◇</span>
+        <p id="estado-vacio-texto">Todavía no has agregado productos.<br />Toca "Nueva pieza" para empezar.</p>
       </div>
     </main>
+    <footer class="lujo-pie">Fotos de joyas: <a href="../creditos.html">créditos de Unsplash</a></footer>
   </div>
 
   <!-- Modal crear/editar producto -->
   <div class="fondo-modal oculto" id="fondo-modal">
-    <div class="tarjeta-modal">
+    <div class="tarjeta-modal tarjeta-modal--ancha">
       <button type="button" class="boton-cerrar-modal-x" id="boton-cerrar-modal-x">✕</button>
-      <h3 id="titulo-modal">Nuevo producto</h3>
+      <h3 id="titulo-modal">Nueva pieza</h3>
 
       <form id="form-producto">
         <input type="hidden" id="producto-id" />
 
         <div class="mensaje-error" id="error-producto"></div>
 
-        <div class="campo">
-          <label for="producto-nombre">Nombre</label>
-          <input type="text" id="producto-nombre" required />
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="producto-nombre">Nombre</label>
+            <input type="text" id="producto-nombre" required />
+          </div>
+          <div class="campo">
+            <label for="producto-codigo">Código (opcional)</label>
+            <input type="text" id="producto-codigo" placeholder="Ej. AN-120" autocapitalize="characters" />
+          </div>
         </div>
 
         <div class="campo oculto">
@@ -107,6 +115,44 @@
           <input type="hidden" id="producto-categoria" />
         </div>
 
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="producto-material">Material</label>
+            <input type="text" id="producto-material" placeholder="Ej. Oro amarillo" list="lista-materiales" />
+            <datalist id="lista-materiales">
+              <option value="Oro amarillo"></option>
+              <option value="Oro blanco"></option>
+              <option value="Oro rosa"></option>
+              <option value="Plata"></option>
+              <option value="Plata rodinada"></option>
+              <option value="Acero con baño de oro"></option>
+            </datalist>
+          </div>
+          <div class="campo">
+            <label for="producto-quilates">Quilataje o ley</label>
+            <input type="text" id="producto-quilates" placeholder="Ej. 14k, 18k, .925" list="lista-quilates" />
+            <datalist id="lista-quilates">
+              <option value="10k"></option>
+              <option value="14k"></option>
+              <option value="18k"></option>
+              <option value=".925"></option>
+            </datalist>
+          </div>
+          <div class="campo">
+            <label for="producto-peso-gramos">Peso (gramos)</label>
+            <input type="number" id="producto-peso-gramos" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
+          </div>
+          <div class="campo">
+            <label for="producto-piedra">Piedra</label>
+            <input type="text" id="producto-piedra" placeholder="Ej. Diamante 0.50 ct" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="producto-descripcion">Descripción para la ficha (opcional)</label>
+          <textarea id="producto-descripcion" rows="2" placeholder="Lo que le contarías al cliente de esta pieza"></textarea>
+        </div>
+
         <div class="campo">
           <label>Foto (opcional)</label>
           <div class="fila-botones-foto">
@@ -130,6 +176,7 @@
   <script src="../js/sha256.js"></script>
   <script src="../js/db.js"></script>
   <script src="../js/auth.js"></script>
+  <script src="../js/marco.js"></script>
   <script src="../js/catalogo-inicial.js"></script>
   <script src="../js/productos.js"></script>
   <script src="../js/registrar-sw.js"></script>

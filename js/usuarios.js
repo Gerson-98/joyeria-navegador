@@ -3,7 +3,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
-  const sesion = Auth.requerirAdmin('../index.html', 'inicio.html');
+  const sesion = Auth.requerirAdmin('../index.html', 'venta.html');
   if (!sesion) return;
 
   document.getElementById('nombre-usuario-activo').textContent = sesion.nombre;

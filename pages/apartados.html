@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Apartados - Joyería</title>
+
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#0e0d0b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Joyería" />
+  <link rel="apple-touch-icon" href="../icons/icon-192.png" />
+
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/lujo.css" />
+</head>
+<body class="lujo" data-pagina="apartados">
+  <div class="app-shell">
+    <header class="lujo-header">
+      <div class="lujo-header__fila">
+        <a href="venta.html" class="lujo-marca" aria-label="Ir a la vitrina">
+          <img src="../icons/logo.svg" alt="" class="lujo-marca__logo" />
+          <span class="lujo-marca__texto"><span class="lujo-marca__nombre">Joyería</span><span class="lujo-marca__lema">Ventas · Caja · Apartados</span></span>
+        </a>
+        <button type="button" class="lujo-perfil" id="boton-salir" aria-label="Cambiar perfil">
+          <span class="lujo-perfil__avatar" id="perfil-iniciales"></span>
+          <span class="lujo-perfil__texto"><span class="lujo-perfil__nombre" id="nombre-usuario-activo"></span><span class="lujo-perfil__accion">Cambiar perfil</span></span>
+        </button>
+      </div>
+      <nav class="app-nav lujo-tabs" aria-label="Secciones">
+        <a href="venta.html" data-tab="venta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 5-9 11L3 9l4-5z"/><path d="M3 9h18"/></svg><span>Vitrina</span></a>
+        <a href="apartados.html" data-tab="apartados"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="1.5"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="M12 12v3"/></svg><span>Apartados</span></a>
+        <a href="caja.html" data-tab="caja"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="2.4"/></svg><span>Caja</span></a>
+        <a href="productos.html" data-tab="productos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Inventario</span></a>
+        <a href="reportes.html" data-tab="reportes" id="nav-reportes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V4M17 20v-6M3 20h18"/></svg><span>Reportes</span></a>
+        <a href="respaldo.html" data-tab="respaldo" id="nav-respaldo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A5.6 5.6 0 0 1 17 8.6 4.1 4.1 0 0 1 17.4 18H7z"/><path d="M12 17v-5M10 14l2-2 2 2"/></svg><span>Respaldo</span></a>
+        <a href="usuarios.html" data-tab="usuarios" id="nav-usuarios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M17 14c2.5 0 4.5 2 4.5 4.5"/></svg><span>Usuarios</span></a>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <div class="app-main__header">
+        <div>
+          <p class="vitrina-encabezado__sobre">Piezas reservadas</p>
+          <h2 class="vitrina-encabezado__titulo">Apartados y <em>abonos</em></h2>
+        </div>
+        <button type="button" class="boton boton-primario boton-ancho-auto" id="boton-nuevo-apartado">+ Nuevo apartado</button>
+      </div>
+
+      <div class="apartados-resumen">
+        <div class="apartados-resumen__item">
+          <span class="apartados-resumen__etiqueta">Apartados activos</span>
+          <span class="apartados-resumen__valor" id="resumen-activos">0</span>
+        </div>
+        <div class="apartados-resumen__item">
+          <span class="apartados-resumen__etiqueta">Saldo por cobrar</span>
+          <span class="apartados-resumen__valor" id="resumen-saldo">Q 0.00</span>
+        </div>
+        <div class="apartados-resumen__item">
+          <span class="apartados-resumen__etiqueta">Abonado este mes</span>
+          <span class="apartados-resumen__valor" id="resumen-mes">Q 0.00</span>
+        </div>
+      </div>
+
+      <div class="apartados-filtros" id="apartados-filtros">
+        <button type="button" class="pestana-periodo activo" data-filtro="activo">Activos</button>
+        <button type="button" class="pestana-periodo" data-filtro="entregado">Entregados</button>
+        <button type="button" class="pestana-periodo" data-filtro="cancelado">Cancelados</button>
+        <button type="button" class="pestana-periodo" data-filtro="todos">Todos</button>
+      </div>
+
+      <div class="apartados-lista" id="apartados-lista"></div>
+      <div id="apartados-vacio" class="estado-vacio oculto">
+        <span class="icono">◇</span>
+        <p>No hay apartados en esta lista.</p>
+      </div>
+    </main>
+    <footer class="lujo-pie">Fotos de joyas: <a href="../creditos.html">créditos de Unsplash</a></footer>
+  </div>
+
+  <!-- Nuevo apartado -->
+  <div class="fondo-modal oculto" id="fondo-nuevo">
+    <div class="tarjeta-modal tarjeta-modal--ancha" role="dialog" aria-modal="true" aria-labelledby="titulo-nuevo">
+      <button type="button" class="boton-cerrar-modal-x" id="cerrar-nuevo" aria-label="Cerrar">✕</button>
+      <h3 id="titulo-nuevo">Nuevo apartado</h3>
+      <div class="mensaje-error" id="error-nuevo"></div>
+
+      <div class="campo">
+        <label for="buscar-pieza">Pieza</label>
+        <input type="search" id="buscar-pieza" placeholder="Buscar pieza…" />
+      </div>
+      <div class="selector-pieza" id="selector-pieza"></div>
+
+      <div class="fila-campos" style="margin-top:16px">
+        <div class="campo">
+          <label for="nuevo-cliente">Cliente</label>
+          <input type="text" id="nuevo-cliente" placeholder="Nombre completo" autocomplete="off" />
+        </div>
+        <div class="campo">
+          <label for="nuevo-telefono">Teléfono</label>
+          <input type="tel" id="nuevo-telefono" inputmode="tel" placeholder="Ej. 5555-5555" />
+        </div>
+        <div class="campo">
+          <label for="nuevo-enganche">Primer abono (Q)</label>
+          <input type="number" id="nuevo-enganche" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
+          <small class="venta-cliente-telefono" id="nuevo-sugerido"></small>
+        </div>
+        <div class="campo">
+          <label for="nuevo-plazo">Plazo para liquidar</label>
+          <select id="nuevo-plazo">
+            <option value="30">30 días</option>
+            <option value="60" selected>60 días</option>
+            <option value="90">90 días</option>
+          </select>
+        </div>
+      </div>
+      <div class="metodo-pago" id="nuevo-metodos">
+        <button type="button" class="chip-pago activo" data-metodo="efectivo">Efectivo</button>
+        <button type="button" class="chip-pago" data-metodo="tarjeta">Tarjeta</button>
+        <button type="button" class="chip-pago" data-metodo="deposito">Depósito</button>
+      </div>
+
+      <div class="modal-acciones">
+        <button type="button" class="boton boton-secundario" id="cancelar-nuevo">Cancelar</button>
+        <button type="button" class="boton boton-primario" id="guardar-nuevo">Apartar pieza</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detalle de un apartado -->
+  <div class="fondo-modal oculto" id="fondo-detalle">
+    <div class="tarjeta-modal tarjeta-modal--ancha" role="dialog" aria-modal="true" aria-labelledby="detalle-pieza">
+      <button type="button" class="boton-cerrar-modal-x" id="cerrar-detalle" aria-label="Cerrar">✕</button>
+      <div class="apartado-detalle__cabecera">
+        <img id="detalle-foto" alt="" />
+        <div>
+          <p class="apartado__numero" id="detalle-numero"></p>
+          <h3 id="detalle-pieza" style="margin:2px 0 4px"></h3>
+          <p class="apartado__cliente" id="detalle-cliente" style="margin:0"></p>
+        </div>
+      </div>
+
+      <div class="apartado__barra"><span id="detalle-barra"></span></div>
+      <div class="apartado__montos" style="margin:8px 0 4px">
+        <span>Precio <strong id="detalle-precio"></strong></span>
+        <span>Abonado <strong id="detalle-abonado"></strong></span>
+      </div>
+      <p style="margin:8px 0 0;color:var(--marfil-suave);font-size:13px">Saldo pendiente</p>
+      <div class="saldo-grande" id="detalle-saldo"></div>
+      <p style="margin:4px 0 0;color:var(--marfil-suave);font-size:13px" id="detalle-limite"></p>
+
+      <h4 style="margin:18px 0 0;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--oro)">Abonos</h4>
+      <ul class="abonos-lista" id="detalle-abonos"></ul>
+
+      <div id="detalle-zona-abono">
+        <div class="campo" style="margin-top:16px">
+          <label for="abono-monto">Nuevo abono (Q)</label>
+          <div class="billetes-rapidos" id="abono-rapidos"></div>
+          <input type="number" id="abono-monto" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
+        </div>
+        <div class="metodo-pago" id="abono-metodos">
+          <button type="button" class="chip-pago activo" data-metodo="efectivo">Efectivo</button>
+          <button type="button" class="chip-pago" data-metodo="tarjeta">Tarjeta</button>
+          <button type="button" class="chip-pago" data-metodo="deposito">Depósito</button>
+        </div>
+      </div>
+      <div class="mensaje-error" id="error-detalle"></div>
+
+      <div class="modal-acciones" id="detalle-acciones">
+        <button type="button" class="boton boton-secundario" id="cancelar-apartado">Cancelar apartado</button>
+        <button type="button" class="boton boton-primario" id="registrar-abono">Registrar abono</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/sha256.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/marco.js"></script>
+  <script src="../js/catalogo-inicial.js"></script>
+  <script src="../js/apartados.js"></script>
+  <script src="../js/aviso-respaldo.js"></script>
+  <script src="../js/registrar-sw.js"></script>
+</body>
+</html>

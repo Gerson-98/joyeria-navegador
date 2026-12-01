@@ -3,80 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <title>Joyería - Control de Ventas</title>
+  <title>Joyería - Ventas y caja</title>
 
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#2b3350" />
+  <meta name="theme-color" content="#0e0d0b" />
 
-  <!-- Soporte específico para "Agregar a inicio" en iOS/Safari -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Joyería" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
 
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/lujo.css" />
 </head>
-<body>
-  <div class="pantalla-login">
-    <div class="tarjeta-login">
-      <div class="tarjeta-login__logo">
-        <img src="icons/logo.svg" alt="Joyería" class="logo-imagen" />
-      </div>
-      <h1 id="titulo-app">Iniciar sesión</h1>
-      <p class="subtitulo" id="subtitulo-app">Joyería</p>
-
-      <!-- Login normal -->
-      <form id="form-login" class="oculto">
-        <div class="mensaje-error" id="error-login"></div>
-
-        <div class="campo">
-          <label for="login-usuario">Usuario</label>
-          <input type="text" id="login-usuario" autocomplete="username" autocapitalize="none" required />
-        </div>
-
-        <div class="campo">
-          <label for="login-password">Contraseña</label>
-          <input type="password" id="login-password" autocomplete="current-password" required />
-        </div>
-
-        <button type="submit" class="boton boton-primario">Entrar</button>
-      </form>
-
-      <!-- Primer arranque: crear cuenta de dueña -->
-      <form id="form-setup" class="oculto">
-        <div class="mensaje-error" id="error-setup"></div>
-
-        <div class="campo">
-          <label for="setup-nombre">Tu nombre</label>
-          <input type="text" id="setup-nombre" autocomplete="name" required />
-        </div>
-
-        <div class="campo">
-          <label for="setup-usuario">Usuario</label>
-          <input type="text" id="setup-usuario" autocomplete="username" autocapitalize="none" required />
-        </div>
-
-        <div class="campo">
-          <label for="setup-password">Contraseña</label>
-          <input type="password" id="setup-password" autocomplete="new-password" required />
-        </div>
-
-        <div class="campo">
-          <label for="setup-password-confirma">Confirmar contraseña</label>
-          <input type="password" id="setup-password-confirma" autocomplete="new-password" required />
-        </div>
-
-        <button type="submit" class="boton boton-primario">Crear cuenta y entrar</button>
-      </form>
-
-      <p class="pie-login pie-login--demo">Acceso de prueba · usuario <b>demo</b> · contraseña <b>demo</b></p>
-      <p class="pie-login">Todos los datos se guardan solo en este dispositivo</p>
-    </div>
-  </div>
+<body class="lujo">
+  <main class="lujo-portada" aria-busy="true">
+    <img src="icons/logo.svg" alt="" class="lujo-portada__logo" />
+    <h1 class="lujo-portada__titulo">Joyería</h1>
+    <p class="lujo-portada__estado" id="estado-portada">Preparando la vitrina…</p>
+    <a href="pages/venta.html" class="boton boton-primario boton-ancho-auto oculto" id="entrar-portada">Entrar</a>
+  </main>
 
   <script src="js/sha256.js"></script>
   <script src="js/db.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/catalogo-inicial.js"></script>
   <script src="js/app.js"></script>
   <script src="js/registrar-sw.js"></script>
 </body>

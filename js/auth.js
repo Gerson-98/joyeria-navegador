@@ -200,6 +200,33 @@ const Auth = {
     return sesion;
   },
 
+  // Demostración sin pantalla de acceso: deja como activo a este usuario
+  // (se usa al abrir la app y al cambiar de perfil desde el encabezado).
+  iniciarComo(usuario) {
+    const sesion = {
+      id: usuario.id,
+      nombre: usuario.nombre,
+      usuario: usuario.usuario || '',
+      rol: usuario.rol,
+    };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(sesion));
+    return sesion;
+  },
+
+  // Garantiza que exista la cuenta principal y una sesión activa.
+  async asegurarSesionDemo() {
+    let cuenta = await DB.obtenerUnoPorIndice(DB.STORES.USUARIOS, 'usuario', 'demo');
+    if (!cuenta) {
+      cuenta = await this.crearUsuario({ nombre: 'Administrador', usuario: 'demo', password: 'demo', rol: 'administrador' });
+    }
+    const actual = this.obtenerSesion();
+    if (actual) {
+      const existe = await DB.obtenerPorId(DB.STORES.USUARIOS, actual.id);
+      if (existe && existe.activo !== false) return actual;
+    }
+    return this.iniciarComo(cuenta);
+  },
+
   logout() {
     localStorage.removeItem(SESSION_KEY);
   },
@@ -246,7 +273,7 @@ const Auth = {
 
   // Igual que requerirSesion, pero además exige rol administrador.
   // rutaSinPermiso es a dónde mandar a un cajero que intente entrar.
-  requerirAdmin(redirectA = 'index.html', rutaSinPermiso = 'inicio.html') {
+  requerirAdmin(redirectA = 'index.html', rutaSinPermiso = 'venta.html') {
     const sesion = this.requerirSesion(redirectA);
     if (!sesion) return null;
     if (!this.esAdministrador(sesion)) {

@@ -1,13 +1,13 @@
 {
   "name": "Joyería - Control de Ventas",
   "short_name": "Joyería",
-  "description": "Control de ventas offline para Joyería",
+  "description": "Ventas, caja y apartados para joyería, sin internet",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f7f4ee",
-  "theme_color": "#2b3350",
+  "background_color": "#0e0d0b",
+  "theme_color": "#0e0d0b",
   "icons": [
     {
       "src": "icons/icon-192.png",
